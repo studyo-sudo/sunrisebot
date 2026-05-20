@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SunriseBOT: bot inteligente para Twitch con comandos flexibles, variables y configuraciones por streamer."
+    />
+    <title>SunriseBOT | Comandos inteligentes para Twitch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="https://localhost:4173/#inicio" aria-label="SunriseBOT inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="sunriseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd89c" />
+                <stop offset="55%" stop-color="#f7a440" />
+                <stop offset="100%" stop-color="#e46d20" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="12" fill="url(#sunriseGradient)" />
+            <path d="M24 5v7M24 36v7M7 24h7M34 24h7M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5" stroke="#f6efe6" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SunriseBOT</strong>
+          <span>IA para Twitch</span>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a href="https://localhost:4173/#funciones">Funciones</a>
+        <a href="https://localhost:4173/#como-funciona">Como funciona</a>
+        <a href="https://localhost:4173/#seguridad">Seguridad</a>
+        <a href="https://localhost:4173/#contacto">Beta</a>
+      </nav>
+
+      <a class="button button-ghost" href="https://localhost:4173/#contacto">Solicitar acceso</a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Bot inteligente para streamers</span>
+          <h1>Comandos de Twitch que entienden contexto, variables y datos reales.</h1>
+          <p class="lead">
+            SunriseBOT nace para superar la rigidez de los bots clasicos. Cada streamer puede crear comandos simples o complejos con ayuda de IA, mientras el bot consulta datos, aplica reglas y responde en su propio canal.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://localhost:4173/#contacto">Unirme a la beta</a>
+            <a class="button button-secondary" href="https://localhost:4173/panel.html">Ver panel beta</a>
+          </div>
+
+          <ul class="hero-points" aria-label="Ventajas principales">
+            <li>Variables dinamicas</li>
+            <li>Configuracion por streamer</li>
+            <li>Lectura y escritura en chat</li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel" aria-label="Vista previa del producto">
+          <div class="panel-header">
+            <span class="panel-badge">Editor IA</span>
+            <span class="panel-status">En desarrollo</span>
+          </div>
+
+          <div class="command-card">
+            <div class="command-label">Comando</div>
+            <div class="command-value">!ubicacion</div>
+          </div>
+
+          <div class="assistant-card">
+            <div class="assistant-label">Lo que escribe el streamer</div>
+            <p>"Quiero que al usar <strong>!ubicacion</strong> el bot responda de donde es el usuario, buscando el dato en la base de datos del canal."</p>
+          </div>
+
+          <div class="response-card">
+            <div class="response-label">Respuesta generada</div>
+            <p><strong>@usuario</strong> es de <strong>{ciudad}</strong>.</p>
+            <span>Si no hay dato, el bot avisa que no lo tiene registrado.</span>
+          </div>
+
+          <div class="panel-grid">
+            <div>
+              <strong>Variables</strong>
+              <span>@usuario, {ciudad}, {canal}</span>
+            </div>
+            <div>
+              <strong>Reglas</strong>
+              <span>Cooldown, permisos, fallback</span>
+            </div>
+            <div>
+              <strong>Datos</strong>
+              <span>DB, API o lista propia</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="Resumen del producto">
+        <article>
+          <strong>+1 bot</strong>
+          <span>por canal, con configuracion independiente</span>
+        </article>
+        <article>
+          <strong>IA guiada</strong>
+          <span>convierte ideas en comandos utiles</span>
+        </article>
+        <article>
+          <strong>Chat real</strong>
+          <span>lee, responde y actua dentro del canal</span>
+        </article>
+        <article>
+          <strong>Escalable</strong>
+          <span>listo para crecer desde MVP a plataforma</span>
+        </article>
+      </section>
+
+      <section id="funciones" class="section">
+        <div class="section-heading">
+          <span class="eyebrow">Funciones clave</span>
+          <h2>Disenado para ser mas flexible que un bot clasico.</h2>
+          <p>
+            La idea no es solo responder mensajes. SunriseBOT interpreta lo que el streamer quiere hacer y lo convierte en logica que puede consultar datos, validar condiciones y escribir una respuesta adecuada.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Comandos con variables</h3>
+            <p>
+              El bot puede tomar datos del usuario, del canal o de una base externa y colocarlos en la respuesta sin limitarse a textos fijos.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Configuracion por streamer</h3>
+            <p>
+              Cada canal mantiene sus propias reglas, comandos, listas y ajustes. No mezclas nada entre streamers.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Asistente de IA para comandos</h3>
+            <p>
+              El usuario describe lo que quiere en lenguaje natural y la IA lo transforma en una definicion clara y usable.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Lectura y escritura en chat</h3>
+            <p>
+              SunriseBOT entra al chat del canal autorizado y puede leer eventos, responder mensajes y ejecutar acciones.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section split-section">
+        <div class="section-heading">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Un flujo simple para personas que no quieren programar.</h2>
+          <p>
+            La experiencia debe sentirse como hablar con un asistente. Tu describes la idea, SunriseBOT la ordena, y el sistema la guarda de forma segura para ese canal.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <span>01</span>
+            <h3>Conectar Twitch</h3>
+            <p>El streamer inicia sesion y autoriza el canal donde quiere usar el bot.</p>
+          </article>
+          <article class="step-card">
+            <span>02</span>
+            <h3>Dar permisos</h3>
+            <p>El bot recibe acceso para leer o responder en el chat segun la configuracion aprobada.</p>
+          </article>
+          <article class="step-card">
+            <span>03</span>
+            <h3>Describir el comando</h3>
+            <p>El streamer escribe algo como "quiero que !ubicacion diga de donde es el usuario".</p>
+          </article>
+          <article class="step-card">
+            <span>04</span>
+            <h3>Guardar y ejecutar</h3>
+            <p>SunriseBOT crea la logica, la guarda por canal y la usa cada vez que el comando se active.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="seguridad" class="section security-section">
+        <div class="security-card">
+          <div class="section-heading">
+            <span class="eyebrow">Seguridad y datos</span>
+          <h2>Separacion por canal, permisos claros y datos controlados.</h2>
+            <p>
+              Para ganar confianza, cada streamer debe saber exactamente que puede hacer el bot y que informacion esta usando. La arquitectura debe evitar mezclar datos entre canales.
+            </p>
+          </div>
+
+          <ul class="checklist">
+            <li>Un espacio logico independiente para cada streamer</li>
+            <li>Permisos de Twitch limitados a lo necesario</li>
+            <li>Respuestas con fallback si falta informacion</li>
+            <li>Historial y configuracion facil de revisar</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contacto" class="cta-section">
+        <div class="cta-card">
+          <div>
+            <span class="eyebrow">Acceso temprano</span>
+            <h2>Quieres probar SunriseBOT cuando el MVP este listo?</h2>
+            <p>
+              De momento esta landing queda preparada para captar interes. Mas adelante podemos conectar un formulario real, Discord, email o login de Twitch.
+            </p>
+            <div class="contact-chip" aria-label="Contacto de Discord">
+              <span>Contacto principal</span>
+              <strong>Discord: tangov91</strong>
+              <p>Buscame con ese usuario para coordinar la beta y las primeras pruebas.</p>
+            </div>
+          </div>
+
+          <div class="cta-actions">
+            <button class="button button-primary" type="button" data-copy-discord="tangov91">Copiar usuario</button>
+            <a class="button button-secondary" href="https://localhost:4173/#inicio">Volver arriba</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SunriseBOT | Bot inteligente para Twitch</p>
+      <span>Landing base lista para evolucionar hacia el MVP.</span>
+    </footer>
+  </body>
+</html>

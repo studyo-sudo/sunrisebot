@@ -1,0 +1,9 @@
+{
+  "name": "sunrisebot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SunriseBOT MVP local para Twitch con panel de comandos, datos por canal y base para IA.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

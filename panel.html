@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Panel beta de SunriseBOT." />
+    <title>SunriseBOT | Panel beta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="panel.js"></script>
+  </head>
+  <body class="panel-page">
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <main class="nightbot-shell">
+      <aside class="nightbot-sidebar" aria-label="Menu principal">
+        <a class="brand nightbot-brand" href="/" aria-label="SunriseBOT inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="sunriseGradientPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd89c" />
+                  <stop offset="55%" stop-color="#f7a440" />
+                  <stop offset="100%" stop-color="#e46d20" />
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="12" fill="url(#sunriseGradientPanel)" />
+              <path d="M24 5v7M24 36v7M7 24h7M34 24h7M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5" stroke="#f6efe6" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SunriseBOT</strong>
+            <span>Panel beta</span>
+          </span>
+        </a>
+
+        <nav class="nightbot-nav">
+          <button class="nightbot-nav-item" type="button" data-view="dashboard">
+            <span class="nav-icon" aria-hidden="true">D</span>
+            Dashboard
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="logs">
+            <span class="nav-icon" aria-hidden="true">L</span>
+            Logs
+          </button>
+
+          <button class="nightbot-nav-item active" type="button" data-view="commands">
+            <span class="nav-icon" aria-hidden="true">C</span>
+            Comandos
+          </button>
+
+          <button class="nightbot-nav-item" type="button" data-view="regulars">
+            <span class="nav-icon" aria-hidden="true">R</span>
+            Regulars
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="team">
+            <span class="nav-icon" aria-hidden="true">E</span>
+            Equipo
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="giveaways">
+            <span class="nav-icon" aria-hidden="true">G</span>
+            Giveaways
+          </button>
+
+          <button class="nightbot-nav-item" type="button" data-view="databases">
+            <span class="nav-icon" aria-hidden="true">P</span>
+            Puntos y datos
+          </button>
+
+          <button class="nightbot-nav-item" type="button" data-view="songrequests">
+            <span class="nav-icon" aria-hidden="true">S</span>
+            Song Requests
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="widgets">
+            <span class="nav-icon" aria-hidden="true">W</span>
+            OBS Widgets
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="socials">
+            <span class="nav-icon" aria-hidden="true">N</span>
+            Redes
+          </button>
+
+          <button class="nightbot-nav-item" type="button" data-view="moderation">
+            <span class="nav-icon" aria-hidden="true">M</span>
+            Moderacion
+          </button>
+          <button class="nightbot-nav-item" type="button" data-view="integrations">
+            <span class="nav-icon" aria-hidden="true">I</span>
+            Integraciones
+          </button>
+        </nav>
+
+        <div class="nightbot-sidebar-footer">
+          <a class="nightbot-link" href="https://discord.com" target="_blank" rel="noreferrer">Discord</a>
+          <a class="nightbot-link" href="/" >Landing</a>
+          <div class="nightbot-user">
+            <span class="user-dot" aria-hidden="true"></span>
+            <strong id="sidebar-user">tangov91</strong>
+            <span id="sidebar-menu-dots">...</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="nightbot-content" aria-live="polite">
+        <header class="nightbot-page-head">
+          <div>
+            <h1 id="view-title">Comandos</h1>
+            <p id="view-subtitle">Comandos personalizados que disparan respuestas en el chat.</p>
+          </div>
+        </header>
+
+        <section class="nightbot-view active" data-view-panel="commands">
+          <div class="nightbot-toolbar">
+            <label class="nightbot-search">
+              <span>Buscar comandos</span>
+              <input id="command-search" type="search" placeholder="Search commands..." />
+            </label>
+            <button class="button button-primary nightbot-new-button" id="new-command-button" type="button">Nuevo comando</button>
+          </div>
+
+          <div class="nightbot-table-wrap">
+            <div class="nightbot-table" id="commands-table">
+              <div class="nightbot-table-empty">Cargando comandos...</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="new-command">
+          <div class="command-create-shell">
+            <button class="back-link" id="back-to-commands" type="button">&lt; Comandos</button>
+            <h2 id="command-form-title">Nuevo comando</h2>
+
+            <form class="command-create-form" id="command-create-form">
+              <label class="command-form-field">
+                <span>Trigger</span>
+                <input id="new-command-trigger" type="text" placeholder="!discord" autocomplete="off" />
+                <small id="trigger-help">Debe comenzar con !</small>
+              </label>
+
+              <section class="interval-box">
+                <div>
+                  <strong>Intervalo automatico</strong>
+                  <small>Si lo activas, no se usa trigger: SunriseBOT publicara este mensaje cada ciertos minutos.</small>
+                </div>
+                <label class="switch-field">
+                  <input id="new-command-interval-enabled" type="checkbox" />
+                  <span>OFF</span>
+                </label>
+              </section>
+
+              <label class="command-form-field">
+                <span>Response</span>
+                <textarea id="new-command-response" rows="4" placeholder="Join my discord! https://discord.gg/sunrise"></textarea>
+              </label>
+
+              <label class="command-form-field" id="user-level-field">
+                <span>Required User-Level</span>
+                <select id="new-command-level">
+                  <option value="Owner">Owner</option>
+                  <option value="Moderator">Moderator</option>
+                  <option value="VIP">VIP</option>
+                  <option value="Regular">Regular</option>
+                  <option value="Subscriber">Subscriber</option>
+                  <option value="Everyone" selected>Everyone</option>
+                </select>
+              </label>
+
+              <label class="command-form-field" id="cooldown-field">
+                <span>Cooldown (seconds)</span>
+                <input id="new-command-cooldown" type="number" min="5" max="3600" value="15" />
+              </label>
+
+              <label class="command-form-field" id="interval-minutes-field" hidden>
+                <span>Interval (minutes)</span>
+                <input id="new-command-interval-minutes" type="number" min="1" max="1440" value="5" />
+                <small>Ejemplo: 5 significa que el mensaje se publicara cada 5 minutos.</small>
+              </label>
+
+              <section class="command-context-box">
+                <div class="command-context-header">
+                  <div>
+                    <strong>Reglas contextuales</strong>
+                    <small>Opcional: limita este comando por horario o por categoria actual del stream.</small>
+                  </div>
+                </div>
+
+                <div class="context-toggle-row">
+                  <div>
+                    <strong>Horario permitido</strong>
+                    <small>Usa la zona horaria del streamer. Si cruza medianoche, SunriseBOT lo entiende.</small>
+                  </div>
+                  <label class="switch-field">
+                    <input id="new-command-schedule-enabled" type="checkbox" />
+                    <span>OFF</span>
+                  </label>
+                </div>
+
+                <div class="command-context-fields" id="schedule-fields" hidden>
+                  <label class="command-form-field">
+                    <span>Zona horaria</span>
+                    <select id="new-command-timezone">
+                      <option value="America/Buenos_Aires">Argentina - Buenos Aires</option>
+                      <option value="Europe/Madrid">España - Madrid</option>
+                      <option value="Europe/London">Reino Unido - Londres</option>
+                      <option value="America/Mexico_City">Mexico - Ciudad de Mexico</option>
+                      <option value="America/Bogota">Colombia - Bogota</option>
+                      <option value="America/Santiago">Chile - Santiago</option>
+                      <option value="America/New_York">Estados Unidos - Nueva York</option>
+                      <option value="America/Los_Angeles">Estados Unidos - Los Angeles</option>
+                      <option value="UTC">UTC</option>
+                    </select>
+                  </label>
+                  <label class="command-form-field">
+                    <span>Desde</span>
+                    <input id="new-command-time-start" type="time" value="01:00" />
+                  </label>
+                  <label class="command-form-field">
+                    <span>Hasta</span>
+                    <input id="new-command-time-end" type="time" value="08:00" />
+                  </label>
+                </div>
+
+                <div class="context-toggle-row">
+                  <div>
+                    <strong>Solo con ciertas categorias</strong>
+                    <small>Ejemplo: Valorant, Just Chatting, IRL. Si el canal esta en otra categoria, no se publica.</small>
+                  </div>
+                  <label class="switch-field">
+                    <input id="new-command-category-enabled" type="checkbox" />
+                    <span>OFF</span>
+                  </label>
+                </div>
+
+                <label class="command-form-field" id="category-fields" hidden>
+                  <span>Categorias permitidas</span>
+                  <input id="new-command-categories" type="text" placeholder="Valorant, Just Chatting, IRL" autocomplete="off" />
+                  <small>Separalas con coma. SunriseBOT compara contra la categoria actual de Twitch.</small>
+                </label>
+              </section>
+
+              <div class="command-database-box">
+                <label class="command-form-field">
+                  <span>Base de datos</span>
+                  <select id="new-command-database">
+                    <option value="">Sin base de datos</option>
+                  </select>
+                  <small>Opcional: enlaza este comando a una base para responder con datos guardados del canal.</small>
+                </label>
+
+                <div class="command-database-create" id="new-command-database-create" hidden>
+                  <strong>Crear base nueva con este comando</strong>
+                  <label class="command-form-field">
+                    <span>Nombre de la base</span>
+                    <input id="new-command-database-name" type="text" placeholder="Ejemplo: peces, ranking, premios" autocomplete="off" />
+                  </label>
+                  <label class="command-form-field">
+                    <span>Campos</span>
+                    <input id="new-command-database-fields" type="text" placeholder="Ejemplo: pez, puntos, rareza" autocomplete="off" />
+                    <small>Despues podras usar esos campos en la respuesta como {db.pez}, {db.puntos} o {db.rareza}.</small>
+                  </label>
+                </div>
+
+                <p class="database-command-help" id="database-command-help" hidden></p>
+              </div>
+
+              <div class="command-api-box">
+                <label class="command-form-field">
+                  <span>API externa</span>
+                  <select id="new-command-api">
+                    <option value="">Sin API externa</option>
+                  </select>
+                  <small>Opcional: enlaza este comando con una API guardada, por ejemplo Riot, YouTube o una API propia.</small>
+                </label>
+                <p class="database-command-help" id="api-command-help" hidden></p>
+              </div>
+
+              <button class="ai-toggle" id="ai-toggle" type="button" aria-expanded="false">Create With AI</button>
+
+              <div class="ai-panel" id="ai-panel" hidden>
+                <label class="command-form-field">
+                  <span>Describe el comando</span>
+                  <textarea id="new-command-ai-prompt" rows="4" placeholder="Ejemplo: quiero un comando !discord que mande el link de mi servidor y solo lo puedan usar moderadores."></textarea>
+                </label>
+                <button class="button button-secondary" id="generate-command-button" type="button">Generar propuesta</button>
+              </div>
+
+              <div class="command-form-actions">
+                <button class="button button-secondary" id="cancel-command-button" type="button">Cancel</button>
+                <button class="button button-primary" id="create-command-button" type="submit">Create</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="dashboard">
+          <div class="dashboard-grid" id="dashboard-grid">
+            <article class="dashboard-card">
+              <span>Sesion</span>
+              <strong id="dashboard-session">Cargando...</strong>
+              <small id="dashboard-active-channel">Canal activo</small>
+            </article>
+            <article class="dashboard-card">
+              <span>Streamers</span>
+              <strong id="dashboard-streamer-count">0</strong>
+              <small>Cuentas registradas localmente</small>
+            </article>
+            <article class="dashboard-card">
+              <span>Comandos</span>
+              <strong id="dashboard-command-count">0</strong>
+              <small>Del canal activo</small>
+            </article>
+            <article class="dashboard-card">
+              <span>Bases</span>
+              <strong id="dashboard-database-count">0</strong>
+              <small>Datos del canal activo</small>
+            </article>
+            <article class="dashboard-card dashboard-bot-card">
+              <span>Bot Twitch</span>
+              <strong id="dashboard-bot-status">Cargando...</strong>
+              <small id="dashboard-bot-detail">Estado de permisos del bot</small>
+              <a class="button button-primary dashboard-bot-link" id="dashboard-bot-authorize" href="/auth/twitch/start?role=bot">Reautorizar bot</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="databases">
+          <section class="module-hub" id="loyalty-hub">
+            <button class="widget-type-card" type="button" data-loyalty-section="databases">
+              <span class="database-kicker">Activo</span>
+              <strong>Bases de datos</strong>
+              <p>Crea tablas simples para puntos, inventarios, rankings o cualquier dato que luego usen tus comandos.</p>
+              <small>Crear y administrar datos</small>
+            </button>
+            <button class="widget-type-card is-disabled" type="button" disabled>
+              <span class="database-kicker">Proximamente</span>
+              <strong>Puntos</strong>
+              <p>Configura como se ganan, gastan y reinician los puntos del canal.</p>
+              <small>Economia del canal</small>
+            </button>
+            <button class="widget-type-card is-disabled" type="button" disabled>
+              <span class="database-kicker">Proximamente</span>
+              <strong>Tienda</strong>
+              <p>Recompensas canjeables por puntos, conectadas con comandos y overlays.</p>
+              <small>Canjes y premios</small>
+            </button>
+            <button class="widget-type-card is-disabled" type="button" disabled>
+              <span class="database-kicker">Proximamente</span>
+              <strong>Rankings</strong>
+              <p>Top usuarios por puntos, mensajes, watchtime o estadisticas custom.</p>
+              <small>Tablas competitivas</small>
+            </button>
+          </section>
+
+          <div class="module-detail" id="databases-detail" hidden>
+            <button class="button button-secondary widget-back-button" id="back-to-loyalty-hub" type="button">&lt; Puntos y datos</button>
+
+            <div class="database-layout">
+            <aside class="database-builder">
+              <span class="database-kicker">Sin programar</span>
+              <h2>Crea una base para tu canal</h2>
+              <p>Una base guarda listas o puntajes que tus comandos pueden usar despues. Escribe los campos separados por comas.</p>
+
+              <form class="database-form" id="database-form">
+                <label class="command-form-field">
+                  <span>Nombre de la base</span>
+                  <input id="database-name" type="text" placeholder="Ejemplo: ranking, inventario, premios" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Para que sirve</span>
+                  <textarea id="database-description" rows="3" placeholder="Ejemplo: guardar puntos de usuarios o una lista de recompensas."></textarea>
+                </label>
+                <label class="command-form-field">
+                  <span>Campos</span>
+                  <input id="database-fields" type="text" placeholder="usuario, puntos, nota" autocomplete="off" />
+                  <small>Ejemplos: usuario, puntos, fecha | item, rareza, valor | pregunta, respuesta</small>
+                </label>
+                <button class="button button-primary" id="database-create-button" type="submit">Crear base</button>
+              </form>
+            </aside>
+
+            <section class="database-workspace">
+              <div class="database-summary" id="database-summary">
+                <div class="database-table-empty">Cargando bases...</div>
+              </div>
+
+              <div class="database-board" id="database-board" hidden>
+                <div class="database-detail">
+                  <div class="database-detail-head">
+                    <div>
+                      <span class="database-kicker">Base activa</span>
+                      <h2 id="database-active-name">Base</h2>
+                      <p id="database-active-description"></p>
+                    </div>
+                    <button class="button button-secondary" id="database-delete-button" type="button">Eliminar base</button>
+                  </div>
+
+                  <form class="database-row-form" id="database-row-form"></form>
+
+                  <div class="database-table-wrap">
+                    <div class="database-table" id="database-table"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="giveaways">
+          <div class="giveaway-layout">
+            <aside class="giveaway-builder">
+              <span class="database-kicker">Sorteos</span>
+              <h2>Crea un sorteo por palabra</h2>
+              <p>Elige una palabra. Quien la escriba en el chat entra automaticamente al sorteo.</p>
+
+              <form class="giveaway-form" id="giveaway-form">
+                <label class="command-form-field">
+                  <span>Palabra para participar</span>
+                  <input id="giveaway-keyword" type="text" placeholder="casino" autocomplete="off" />
+                  <small>Recomendacion: usa una palabra simple, sin espacios.</small>
+                </label>
+
+                <div class="giveaway-options">
+                  <strong>Dar mas chances a...</strong>
+                  <label class="giveaway-slider">
+                    <span>Subs <strong id="giveaway-subs-value">x2</strong></span>
+                    <input id="giveaway-subs-weight" type="range" min="1" max="10" value="2" />
+                  </label>
+                  <label class="giveaway-slider">
+                    <span>Mods <strong id="giveaway-mods-value">x3</strong></span>
+                    <input id="giveaway-mods-weight" type="range" min="1" max="10" value="3" />
+                  </label>
+                  <label class="giveaway-slider">
+                    <span>VIPs <strong id="giveaway-vips-value">x2</strong></span>
+                    <input id="giveaway-vips-weight" type="range" min="1" max="10" value="2" />
+                  </label>
+                </div>
+
+                <button class="button button-primary" id="giveaway-create-button" type="submit">Iniciar sorteo</button>
+              </form>
+
+              <div class="giveaway-active-panel" id="giveaway-active-panel">
+                <div class="nightbot-table-empty">Cargando sorteo...</div>
+              </div>
+            </aside>
+
+            <section class="giveaway-main">
+              <div class="giveaway-chat-panel">
+                <div class="database-detail-head">
+                  <div>
+                    <span class="database-kicker">Chat en vivo</span>
+                    <h2>Twitch chat</h2>
+                  </div>
+                </div>
+                <div class="giveaway-chat-list" id="giveaway-chat-list">
+                  <div class="nightbot-table-empty">Esperando mensajes del chat...</div>
+                </div>
+              </div>
+
+              <div class="giveaway-history">
+                <div class="database-detail-head">
+                  <div>
+                    <span class="database-kicker">Historial</span>
+                    <h2>Sorteos recientes</h2>
+                  </div>
+                </div>
+                <div id="giveaway-history-list">
+                  <div class="nightbot-table-empty">Cargando historial...</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="logs">
+          <div class="logs-panel">
+            <div class="logs-toolbar">
+              <label class="nightbot-search">
+                <span>Buscar logs</span>
+                <input id="logs-search" type="search" placeholder="Buscar actividad..." />
+              </label>
+            </div>
+            <div class="logs-list" id="logs-list">
+              <div class="nightbot-table-empty">Cargando logs...</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="regulars">
+          <div class="ranking-panel">
+            <div class="ranking-card">
+              <span class="database-kicker">Ranking del chat</span>
+              <h2>Usuarios mas activos</h2>
+              <p>SunriseBOT cuenta los mensajes desde que el bot esta conectado. Twitch no entrega historial completo, asi que no puede ser retroactivo salvo que ya lo hayamos guardado.</p>
+            </div>
+            <div class="ranking-list" id="regulars-list">
+              <div class="nightbot-table-empty">Cargando ranking...</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="songrequests">
+          <div class="song-panel">
+            <section class="song-player-card">
+              <span class="database-kicker">Reproductor</span>
+              <h2 id="song-current-title">Todavia no hay canciones</h2>
+              <p>El chat puede pedir canciones con <strong>!sr link</strong>. Por ahora SunriseBOT solo acepta enlaces de YouTube y los reproduce uno tras otro como playlist.</p>
+              <div class="song-player" id="song-player">
+                <span>La cola esta vacia.</span>
+              </div>
+              <div class="song-controls" id="song-controls">
+                <button class="song-control-button" type="button" id="song-prev-button" aria-label="Cancion anterior">⏮</button>
+                <button class="song-control-button song-control-main" type="button" id="song-play-button" aria-label="Reproducir o pausar">▶</button>
+                <button class="song-control-button" type="button" id="song-next-button" aria-label="Siguiente cancion">⏭</button>
+                <label class="song-volume">
+                  <span>Volumen</span>
+                  <input id="song-volume-input" type="range" min="0" max="100" value="80" />
+                </label>
+              </div>
+              <form class="song-manual-form" id="song-manual-form">
+                <label class="command-form-field">
+                  <span>Agregar link manualmente</span>
+                  <input id="song-manual-url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+                </label>
+                <button class="button button-primary" type="submit">Agregar</button>
+              </form>
+            </section>
+
+            <section class="song-queue-card">
+              <div class="database-detail-head">
+                <div>
+                  <span class="database-kicker">Cola</span>
+                  <h2>Up next</h2>
+                </div>
+              </div>
+              <div class="song-queue" id="song-requests-list">
+                <div class="nightbot-table-empty">No hay canciones en cola.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="moderation">
+          <div class="moderation-grid" id="moderation-grid">
+            <div class="nightbot-table-empty">Cargando moderacion...</div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="integrations">
+          <section class="module-hub" id="integrations-hub">
+            <button class="widget-type-card" type="button" data-integration-section="apis">
+              <span class="database-kicker">Activo</span>
+              <strong>APIs externas</strong>
+              <p>Guarda Riot, clima, servicios propios u otras APIs para usarlas dentro de comandos.</p>
+              <small>Tokens, headers y URLs base</small>
+            </button>
+            <button class="widget-type-card is-disabled" type="button" disabled>
+              <span class="database-kicker">Proximamente</span>
+              <strong>Conexiones</strong>
+              <p>Estado y permisos de Twitch, OpenAI, YouTube u otros servicios conectados.</p>
+              <small>Cuentas y autorizaciones</small>
+            </button>
+            <button class="widget-type-card is-disabled" type="button" disabled>
+              <span class="database-kicker">Proximamente</span>
+              <strong>Webhooks</strong>
+              <p>Recibe eventos externos para disparar comandos, overlays o automatizaciones.</p>
+              <small>Entradas externas</small>
+            </button>
+          </section>
+
+          <div class="module-detail" id="apis-detail" hidden>
+            <button class="button button-secondary widget-back-button" id="back-to-integrations-hub" type="button">&lt; Integraciones</button>
+
+            <div class="api-layout">
+            <aside class="api-builder">
+              <span class="database-kicker">APIs</span>
+              <h2>Guarda una API externa</h2>
+              <p>Estas conexiones sirven para que un comando pueda consultar datos externos, como Riot, Valorant, clima, rankings o servicios propios.</p>
+
+              <form class="api-form" id="api-form">
+                <label class="command-form-field">
+                  <span>Nombre</span>
+                  <input id="api-name" type="text" placeholder="Ejemplo: Riot Valorant" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Proveedor</span>
+                  <input id="api-provider" type="text" placeholder="Riot, YouTube, OpenWeather..." autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>URL base</span>
+                  <input id="api-base-url" type="url" placeholder="https://api.riotgames.com/..." autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Header de autenticacion</span>
+                  <input id="api-auth-header" type="text" placeholder="X-Riot-Token" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Clave o token</span>
+                  <input id="api-secret" type="password" placeholder="Se guarda localmente para el MVP" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Notas de uso</span>
+                  <textarea id="api-notes" rows="3" placeholder="Ejemplo: usar para !rango y consultar el rango actual del streamer."></textarea>
+                </label>
+                <button class="button button-primary" id="api-create-button" type="submit">Guardar API</button>
+              </form>
+            </aside>
+
+            <section class="api-workspace">
+              <div class="api-summary">
+                <div class="database-detail-head">
+                  <div>
+                    <span class="database-kicker">Conexiones</span>
+                    <h2>APIs guardadas</h2>
+                  </div>
+                </div>
+                <div class="api-list" id="api-list">
+                  <div class="nightbot-table-empty">Todavia no hay APIs guardadas.</div>
+                </div>
+              </div>
+            </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="widgets">
+          <section class="widget-hub" id="widget-hub">
+            <button class="widget-type-card" type="button" data-widget-type="bingo">
+              <span class="database-kicker">Overlay interactivo</span>
+              <strong>Bingo</strong>
+              <p>Crea un carton personalizable para OBS y marca casillas desde el chat con comandos como !a1.</p>
+              <small>Generar, copiar URL y controlar overlays</small>
+            </button>
+            <button class="widget-type-card" type="button" data-widget-type="goal">
+              <span class="database-kicker">Overlay de meta</span>
+              <strong>Goals</strong>
+              <p>Crea metas de followers, subs, bits o cualquier objetivo custom con colores, fuente y tamano propios.</p>
+              <small>Follower goal, sub goal y mas</small>
+            </button>
+            <button class="widget-type-card" type="button" data-widget-type="telestrator">
+              <span class="database-kicker">Control en vivo</span>
+              <strong>Telestrator</strong>
+              <p>Genera una zona segura transparente para OBS con biblioteca de assets y soundboard 0-9.</p>
+              <small>Panel privado para streamer y mods con permiso</small>
+            </button>
+          </section>
+
+          <div class="widget-detail" id="bingo-widget-detail" hidden>
+            <button class="button button-secondary widget-back-button" id="back-to-widget-hub" type="button">&lt; OBS Widgets</button>
+
+            <div class="widget-layout">
+              <aside class="widget-builder">
+                <span class="database-kicker">OBS</span>
+                <h2>Crea un bingo para tu stream</h2>
+                <p>Elige el tamano, completa las casillas y genera una URL para pegar en OBS como Browser Source.</p>
+
+                <form class="widget-form" id="bingo-form">
+                  <label class="command-form-field">
+                    <span>Nombre del bingo</span>
+                    <input id="bingo-title" type="text" placeholder="Ejemplo: Bingo de ranked" autocomplete="off" />
+                  </label>
+                  <label class="command-form-field">
+                    <span>Tamano</span>
+                    <select id="bingo-size">
+                      <option value="3">3x3</option>
+                      <option value="4">4x4</option>
+                      <option value="5" selected>5x5</option>
+                      <option value="6">6x6</option>
+                    </select>
+                  </label>
+                  <label class="command-form-field">
+                    <span>Casillas</span>
+                    <textarea id="bingo-items" rows="9" placeholder="Una casilla por linea. Ejemplo:&#10;Pierde clutch&#10;Sale mapa favorito&#10;Alguien dice nt"></textarea>
+                    <small id="bingo-items-help">Para 5x5 necesitas 25 lineas. Si faltan, SunriseBOT completa las casillas vacias.</small>
+                  </label>
+                  <button class="button button-primary" id="bingo-create-button" type="submit">Generar bingo</button>
+                </form>
+              </aside>
+
+              <section class="widget-workspace">
+                <div class="widget-summary">
+                  <div class="database-detail-head">
+                    <div>
+                      <span class="database-kicker">Overlays</span>
+                      <h2>Bingos creados</h2>
+                    </div>
+                  </div>
+                  <div class="widget-list" id="bingo-list">
+                    <div class="nightbot-table-empty">Todavia no hay bingos creados.</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="widget-detail" id="goal-widget-detail" hidden>
+            <button class="button button-secondary widget-back-button" id="back-to-goal-hub" type="button">&lt; OBS Widgets</button>
+
+            <div class="widget-layout">
+              <aside class="widget-builder">
+                <span class="database-kicker">Goals</span>
+                <h2>Crea una meta para OBS</h2>
+                <p>Personaliza una barra de progreso para followers, subs, bits o cualquier objetivo del stream.</p>
+
+                <form class="widget-form" id="goal-form">
+                  <label class="command-form-field">
+                    <span>Tipo de goal</span>
+                    <select id="goal-type">
+                      <option value="followers">Follower goal</option>
+                      <option value="subs">Sub goal</option>
+                      <option value="bits">Bits goal</option>
+                      <option value="donations">Donation goal</option>
+                      <option value="custom">Custom goal</option>
+                    </select>
+                  </label>
+                  <label class="command-form-field">
+                    <span>Titulo</span>
+                    <input id="goal-title" type="text" placeholder="Ejemplo: Meta de subs" autocomplete="off" />
+                  </label>
+                  <div class="goal-number-grid">
+                    <label class="command-form-field">
+                      <span>Actual</span>
+                      <input id="goal-current" type="number" min="0" value="0" />
+                    </label>
+                    <label class="command-form-field">
+                      <span>Meta</span>
+                      <input id="goal-target" type="number" min="1" value="100" />
+                    </label>
+                  </div>
+                  <label class="command-form-field">
+                    <span>Texto inferior</span>
+                    <input id="goal-caption" type="text" placeholder="Gracias por apoyar el canal" autocomplete="off" />
+                  </label>
+                  <label class="command-form-field">
+                    <span>Tipo de fondo</span>
+                    <select id="goal-background-mode">
+                      <option value="solid" selected>Color plano</option>
+                      <option value="gradient">Degradado</option>
+                    </select>
+                  </label>
+                  <div class="goal-style-grid">
+                    <label class="command-form-field color-field">
+                      <span>Color del borde</span>
+                      <input id="goal-accent" type="color" value="#ffa43d" />
+                    </label>
+                    <label class="command-form-field color-field" id="goal-solid-background-field">
+                      <span>Color de fondo</span>
+                      <input id="goal-background" type="color" value="#101820" />
+                    </label>
+                    <label class="command-form-field color-field">
+                      <span>Texto</span>
+                      <input id="goal-text-color" type="color" value="#f4efe8" />
+                    </label>
+                  </div>
+                  <section class="goal-gradient-panel" id="goal-gradient-panel" hidden>
+                    <div>
+                      <span class="database-kicker">Degradado</span>
+                      <p>Elige cuantos colores usar y donde va cada uno dentro del fondo del goal.</p>
+                    </div>
+                    <div class="goal-gradient-controls">
+                      <label class="command-form-field">
+                        <span>Cantidad de colores</span>
+                        <select id="goal-gradient-color-count">
+                          <option value="2" selected>2 colores</option>
+                          <option value="3">3 colores</option>
+                        </select>
+                      </label>
+                      <label class="command-form-field">
+                        <span>Direccion</span>
+                        <select id="goal-gradient-direction">
+                          <option value="horizontal">Horizontal</option>
+                          <option value="vertical">Vertical</option>
+                          <option value="center">Desde el centro</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="goal-gradient-colors">
+                      <label class="command-form-field color-field">
+                        <span id="goal-gradient-color-1-label">Izquierda</span>
+                        <input id="goal-gradient-color-1" type="color" value="#101820" />
+                      </label>
+                      <label class="command-form-field color-field" id="goal-gradient-color-3-field" hidden>
+                        <span id="goal-gradient-color-3-label">Centro</span>
+                        <input id="goal-gradient-color-3" type="color" value="#243241" />
+                      </label>
+                      <label class="command-form-field color-field">
+                        <span id="goal-gradient-color-2-label">Derecha</span>
+                        <input id="goal-background-2" type="color" value="#2d3642" />
+                      </label>
+                    </div>
+                  </section>
+                  <label class="command-form-field">
+                    <span>Fuente</span>
+                    <select id="goal-font">
+                      <option value="Manrope">Manrope</option>
+                      <option value="Space Grotesk">Space Grotesk</option>
+                      <option value="Arial">Arial</option>
+                      <option value="Georgia">Georgia</option>
+                      <option value="Verdana">Verdana</option>
+                    </select>
+                  </label>
+                  <label class="command-form-field">
+                    <span>Tamano</span>
+                    <select id="goal-size">
+                      <option value="compact">Compacto</option>
+                      <option value="normal" selected>Normal</option>
+                      <option value="large">Grande</option>
+                    </select>
+                  </label>
+                  <button class="button button-primary" id="goal-create-button" type="submit">Generar goal</button>
+                </form>
+              </aside>
+
+              <section class="widget-workspace">
+                <div class="widget-summary">
+                  <div class="database-detail-head">
+                    <div>
+                      <span class="database-kicker">Overlays</span>
+                      <h2>Goals creados</h2>
+                    </div>
+                  </div>
+                  <div class="widget-list" id="goal-list">
+                    <div class="nightbot-table-empty">Todavia no hay goals creados.</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="widget-detail" id="telestrator-widget-detail" hidden>
+            <button class="button button-secondary widget-back-button" id="back-to-telestrator-hub" type="button">&lt; OBS Widgets</button>
+
+            <div class="widget-layout">
+              <aside class="widget-builder">
+                <span class="database-kicker">Telestrator</span>
+                <h2>Crea un control para directo</h2>
+                <p>El overlay se pega en OBS. El panel privado permite cargar imagenes, gifs y sonidos para dispararlos en vivo.</p>
+
+                <form class="widget-form" id="telestrator-form">
+                  <label class="command-form-field">
+                    <span>Nombre</span>
+                    <input id="telestrator-title" type="text" placeholder="Ejemplo: Telestrator ranked" autocomplete="off" />
+                  </label>
+                  <div class="goal-number-grid">
+                    <label class="command-form-field">
+                      <span>Ancho zona segura</span>
+                      <input id="telestrator-width" type="number" min="320" max="1920" value="1280" />
+                    </label>
+                    <label class="command-form-field">
+                      <span>Alto zona segura</span>
+                      <input id="telestrator-height" type="number" min="180" max="1080" value="720" />
+                    </label>
+                  </div>
+                  <button class="button button-primary" id="telestrator-create-button" type="submit">Generar telestrator</button>
+                </form>
+              </aside>
+
+              <section class="widget-workspace">
+                <div class="widget-summary">
+                  <div class="database-detail-head">
+                    <div>
+                      <span class="database-kicker">Overlays</span>
+                      <h2>Telestrators creados</h2>
+                    </div>
+                  </div>
+                  <div class="widget-list" id="telestrator-list">
+                    <div class="nightbot-table-empty">Todavia no hay telestrators creados.</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="socials">
+          <section class="socials-intro-card">
+            <span class="database-kicker">Preparado para conectar</span>
+            <h2>Redes sociales</h2>
+            <p>Conecta tus redes para preparar posteos, avisos de directo y mensajes a comunidades desde SunriseBOT.</p>
+            <small>Para produccion necesitaremos OAuth, permisos por plataforma y almacenamiento seguro de tokens.</small>
+          </section>
+
+          <section class="social-network-grid">
+            <article class="social-network-card">
+              <span class="database-kicker">Proximamente</span>
+              <strong>X / Twitter</strong>
+              <p>Publicar avisos, hilos cortos y updates del stream.</p>
+              <button class="button button-secondary" type="button" disabled>Conectar luego</button>
+            </article>
+            <article class="social-network-card">
+              <span class="database-kicker">Proximamente</span>
+              <strong>Instagram</strong>
+              <p>Preparar captions, ideas de reels e integracion con cuentas profesionales.</p>
+              <button class="button button-secondary" type="button" disabled>Conectar luego</button>
+            </article>
+            <article class="social-network-card">
+              <span class="database-kicker">Proximamente</span>
+              <strong>Discord</strong>
+              <p>Enviar anuncios a servidores, roles o canales de comunidad.</p>
+              <button class="button button-secondary" type="button" disabled>Conectar luego</button>
+            </article>
+            <article class="social-network-card">
+              <span class="database-kicker">Proximamente</span>
+              <strong>WhatsApp</strong>
+              <p>Mensajes a listas o grupos usando WhatsApp Business cuando tengamos permisos.</p>
+              <button class="button button-secondary" type="button" disabled>Conectar luego</button>
+            </article>
+          </section>
+        </section>
+
+        <section class="nightbot-view" data-view-panel="team">
+          <div class="team-layout">
+            <aside class="team-builder">
+              <span class="database-kicker">Permisos</span>
+              <h2>Agrega un moderador</h2>
+              <p>El streamer decide que puede tocar cada persona dentro del panel de SunriseBOT.</p>
+
+              <form class="team-form" id="team-form">
+                <input id="team-member-id" type="hidden" />
+                <label class="command-form-field">
+                  <span>Usuario de Twitch</span>
+                  <input id="team-twitch-login" type="text" placeholder="Ejemplo: tangov91" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Nombre visible</span>
+                  <input id="team-display-name" type="text" placeholder="Opcional" autocomplete="off" />
+                </label>
+                <label class="command-form-field">
+                  <span>Rol interno</span>
+                  <select id="team-role">
+                    <option value="moderator" selected>Moderador</option>
+                    <option value="manager">Manager</option>
+                    <option value="viewer">Solo lectura</option>
+                  </select>
+                </label>
+                <section class="team-permissions-box">
+                  <strong>Puede gestionar</strong>
+                  <div class="team-permissions-grid" id="team-permissions-grid"></div>
+                </section>
+                <label class="command-form-field">
+                  <span>Notas</span>
+                  <textarea id="team-notes" rows="3" placeholder="Ejemplo: puede manejar musica y sorteos los fines de semana."></textarea>
+                </label>
+                <button class="button button-primary" id="team-save-button" type="submit">Guardar permisos</button>
+                <button class="button button-secondary" id="team-cancel-edit" type="button" hidden>Cancelar edicion</button>
+              </form>
+            </aside>
+
+            <section class="team-workspace">
+              <div class="team-summary">
+                <div class="database-detail-head">
+                  <div>
+                    <span class="database-kicker">Equipo del canal</span>
+                    <h2>Moderadores con acceso web</h2>
+                  </div>
+                  <strong id="team-count">0 usuarios</strong>
+                </div>
+                <p class="team-note">Los moderadores agregados aqui pueden entrar con Twitch y SunriseBOT solo les dejara usar las secciones que marques.</p>
+                <a class="button button-primary team-login-link" href="/auth/twitch/start?role=panel">Entrar al panel con Twitch</a>
+                <div class="team-list" id="team-list">
+                  <div class="nightbot-table-empty">Todavia no hay moderadores con permisos web.</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <div class="sunrise-modal-backdrop" id="sunrise-modal" hidden>
+      <section class="sunrise-modal-card" role="dialog" aria-modal="true" aria-labelledby="sunrise-modal-title">
+        <span class="database-kicker" id="sunrise-modal-kicker">SunriseBOT</span>
+        <h2 id="sunrise-modal-title">SunriseBOT</h2>
+        <p id="sunrise-modal-message"></p>
+        <div class="sunrise-modal-actions">
+          <button class="button button-secondary" id="sunrise-modal-cancel" type="button">Cancelar</button>
+          <button class="button button-primary" id="sunrise-modal-confirm" type="button">Aceptar</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
